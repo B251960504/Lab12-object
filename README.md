@@ -2,16 +2,34 @@
 
 **Гүйцэтгэсэн:** Б.Билэгсайхан
 
-Энэхүү репозиторид Лаборатори 12-ын даалгаврууд болох Singleton, Simple Factory болон Prototype паттернуудыг хэрэгжүүлсэн кодууд орсон болно.
+Энэхүү репозиторид Лаборатори 12-ын даалгаврууд болох Singleton, Simple Factory болон Prototype паттернуудыг хэрэгжүүлсэн кодууд болон бүх классын UML диаграмм орсон болно.
 
 ---
 
-## Б Даалгавар: Simple Factory Паттерн (Pet класс)
-
-Энд `PetFactory` класс нь обьект үүсгэх логикийг өөртөө агуулж, `ProgramB` нь үйлдвэрээс бэлэн обьект дуудаж авч ашиглаж байна.
+## Нийлмэл Класс Диаграмм (Task A, B, C)
 
 ```mermaid
 classDiagram
+    %% ==========================================
+    %% TASK A: Singleton Pattern
+    %% ==========================================
+    class ProgramA {
+        +main(args: String[])
+    }
+
+    class ConfigurationManager {
+        -static ConfigurationManager instance
+        -String configValue
+        -ConfigurationManager()
+        +static getInstance() ConfigurationManager
+        +getConfigValue() String
+    }
+
+    ProgramA ..> ConfigurationManager : uses
+
+    %% ==========================================
+    %% TASK B: Simple Factory Pattern
+    %% ==========================================
     class ProgramB {
         +main(args: String[])
     }
@@ -49,12 +67,13 @@ classDiagram
     Pet <|-- Bird
     PetFactory ..> Pet : creates
     ProgramB ..> PetFactory : uses
-```
 
-classDiagram
-class Cloneable {
-<<interface>>
-}
+    %% ==========================================
+    %% TASK C: Prototype Pattern
+    %% ==========================================
+    class Cloneable {
+        <<interface>>
+    }
 
     class Student {
         <<abstract>>
@@ -88,3 +107,4 @@ class Cloneable {
     Student <|-- UnderGraduateStudent
     Student <|-- GraduateStudent
     ProgramC ..> Student : clones / uses
+```
